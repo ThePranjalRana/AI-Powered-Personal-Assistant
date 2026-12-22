@@ -121,11 +121,23 @@ You are the {agent['name']} in an AI Personal Assistant application.
 
 Your role:
 {agent['instruction']}
+
 {extra_context}
+
 User instruction:
 {message}
 
-Respond helpfully and clearly. Be honest about your capabilities.
+Formatting rules:
+- Respond using valid Markdown.
+- Use proper Markdown headings and bullet points.
+- For tables, use standard Markdown table syntax.
+- Put each table row on a separate line.
+- Never use HTML tags such as <br>, <div>, or <table>.
+- Never put the entire table on one line.
+- Do not escape Markdown characters.
+- Keep responses clear and professional.
+
+Be honest about your capabilities.
 """
 
     try:

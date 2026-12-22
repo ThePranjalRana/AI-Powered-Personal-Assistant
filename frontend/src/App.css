@@ -1,21 +1,70 @@
 
+/* =================================
+   PERSONALAI — SOFT PINK THEME
+================================= */
+
+:root {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  color: #493b47;
+  background: #fff8fb;
+
+  --pink: #e88eae;
+  --pink-dark: #d96f98;
+  --pink-light: #fce8f0;
+  --pink-soft: #fff1f6;
+  --lavender: #eee9ff;
+  --text: #493b47;
+  --muted: #988b96;
+  --border: #f2dce6;
+  --white: #ffffff;
+}
+
 * {
   box-sizing: border-box;
 }
 
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #fff8fb;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 3px;
+}
+
+/* Main layout */
+
 .app-container {
   display: flex;
   min-height: 100vh;
-  background: #f7f8fc;
-  color: #20243a;
-  font-family: Inter, Arial, sans-serif;
+  background: #fff8fb;
+  color: var(--text);
 }
 
+/* Sidebar */
+
 .sidebar {
-  width: 250px;
-  background: #171a2b;
-  color: white;
+  width: 255px;
+  min-height: 100vh;
   padding: 25px 18px;
+  background: #fff;
+  border-right: 1px solid var(--border);
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
@@ -24,34 +73,43 @@
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
   margin-bottom: 35px;
 }
 
 .brand h2 {
   font-size: 21px;
+  font-weight: 750;
   margin: 0;
+  letter-spacing: -0.7px;
 }
 
 .brand-icon {
-  color: #a995ff;
+  color: var(--pink-dark);
   font-size: 30px;
 }
 
 .new-chat {
   padding: 13px;
-  background: #7865df;
+  background: linear-gradient(135deg, #edabc3, #dc82a5);
   border: none;
-  border-radius: 9px;
+  border-radius: 12px;
   color: white;
   font-size: 14px;
-  cursor: pointer;
+  font-weight: 650;
   margin-bottom: 35px;
+  box-shadow: 0 5px 14px #e8a1bc40;
+}
+
+.new-chat:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px #e8a1bc60;
 }
 
 .nav-heading {
-  color: #85899e;
+  color: #b09eaa;
   font-size: 11px;
+  font-weight: 700;
   letter-spacing: 1.5px;
   margin-bottom: 15px;
 }
@@ -63,24 +121,24 @@
   width: 100%;
   padding: 13px;
   border: none;
-  border-radius: 8px;
+  border-radius: 11px;
   background: transparent;
-  color: #c1c3d0;
+  color: #8f7f8b;
   text-align: left;
   font-size: 14px;
-  cursor: pointer;
+  font-weight: 550;
   margin-bottom: 7px;
 }
 
 .nav-item:hover,
 .nav-item.active {
-  background: #2b2c48;
-  color: white;
+  background: var(--pink-soft);
+  color: var(--pink-dark);
 }
 
 .sidebar-bottom {
   margin-top: auto;
-  border-top: 1px solid #36384a;
+  border-top: 1px solid var(--border);
   padding-top: 20px;
 }
 
@@ -91,7 +149,8 @@
 }
 
 .avatar {
-  background: #7865df;
+  background: var(--pink-light);
+  color: var(--pink-dark);
   border-radius: 50%;
   padding: 10px 14px;
 }
@@ -106,9 +165,11 @@
 }
 
 .profile small {
-  color: #a1a4b4;
+  color: var(--muted);
   margin-top: 4px;
 }
+
+/* Main content */
 
 .main-content {
   flex: 1;
@@ -117,17 +178,18 @@
 
 .topbar {
   height: 72px;
-  background: white;
-  border-bottom: 1px solid #e9eaf0;
+  background: #ffffffd9;
+  border-bottom: 1px solid var(--border);
   padding: 0 35px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-weight: 600;
+  font-weight: 650;
+  backdrop-filter: blur(12px);
 }
 
 .status {
-  color: #666b7b;
+  color: #938492;
   font-size: 13px;
   display: flex;
   align-items: center;
@@ -138,14 +200,16 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #25b879;
+  background: #65c99b;
 }
 
 .content {
   max-width: 1050px;
   margin: auto;
-  padding: 65px 35px;
+  padding: 55px 35px;
 }
+
+/* Chat welcome */
 
 .welcome {
   text-align: center;
@@ -156,24 +220,28 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: #eeeaff;
-  color: #7865df;
-  width: 55px;
-  height: 55px;
-  border-radius: 16px;
+  background: var(--pink-light);
+  color: var(--pink-dark);
+  width: 58px;
+  height: 58px;
+  border-radius: 19px;
   font-size: 30px;
 }
 
 .welcome h1 {
   font-size: 32px;
+  letter-spacing: -1px;
   margin: 20px 0 10px;
 }
 
 .welcome p,
 .section-page > p {
-  color: #85899a;
+  color: var(--muted);
   font-size: 15px;
+  line-height: 1.6;
 }
+
+/* Suggestion cards */
 
 .suggestions {
   display: grid;
@@ -184,21 +252,23 @@
 .suggestions button {
   text-align: left;
   background: white;
-  border: 1px solid #e9eaf0;
-  border-radius: 12px;
-  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px;
   cursor: pointer;
-  transition: 0.2s;
+  transition: 0.25s ease;
 }
 
 .suggestions button:hover {
-  border-color: #7865df;
-  transform: translateY(-2px);
+  border-color: #e9a1bc;
+  background: #fffafd;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px #e8a1bc20;
 }
 
 .suggestions span {
   display: block;
-  font-size: 24px;
+  font-size: 25px;
   margin-bottom: 13px;
 }
 
@@ -213,35 +283,45 @@
 }
 
 .suggestions small {
-  color: #898d9d;
+  color: var(--muted);
   font-size: 12px;
 }
+
+/* Chat messages */
 
 .chat-area {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 16px;
   margin-top: 25px;
 }
 
 .user-message {
-  background: #7865df;
+  background: linear-gradient(135deg, #e9a0bb, #d982a6);
   color: white;
   padding: 13px 17px;
-  border-radius: 13px 13px 3px 13px;
+  border-radius: 15px 15px 4px 15px;
   align-self: flex-end;
   max-width: 75%;
   overflow-wrap: anywhere;
 }
 
+/* Input */
+
 .input-area {
   margin-top: 35px;
   display: flex;
   gap: 12px;
-  padding: 10px;
+  padding: 11px;
   background: white;
-  border: 1px solid #e5e6ed;
-  border-radius: 13px;
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  box-shadow: 0 5px 22px #d98eab12;
+}
+
+.input-area:focus-within {
+  border-color: #e6a0ba;
+  box-shadow: 0 0 0 3px #fce8f080;
 }
 
 .input-area input {
@@ -251,35 +331,49 @@
   outline: none;
   padding: 12px;
   font-size: 14px;
+  background: transparent;
 }
 
 .input-area button {
-  background: #7865df;
+  background: linear-gradient(135deg, #edabc3, #dc82a5);
   color: white;
   border: none;
-  border-radius: 9px;
-  width: 45px;
-  font-size: 23px;
-  cursor: pointer;
+  border-radius: 12px;
+  width: 46px;
+  font-size: 22px;
+}
+
+.input-area button:hover {
+  transform: scale(1.04);
 }
 
 .disclaimer {
   text-align: center;
   font-size: 11px;
-  color: #a0a2af;
+  color: #b2a3ad;
+  margin-top: 12px;
 }
+
+/* Documents and Research */
 
 .section-page h1 {
   font-size: 29px;
+  letter-spacing: -0.7px;
 }
 
 .upload-box {
   background: white;
-  border: 2px dashed #d9d8e9;
-  border-radius: 15px;
+  border: 2px dashed #edc3d3;
+  border-radius: 18px;
   padding: 65px 20px;
   text-align: center;
   margin-top: 35px;
+  transition: 0.2s ease;
+}
+
+.upload-box:hover {
+  background: #fffafd;
+  border-color: var(--pink);
 }
 
 .upload-box span {
@@ -288,9 +382,11 @@
 
 .upload-box p,
 .agent-card p {
-  color: #85899a;
+  color: var(--muted);
   font-size: 13px;
 }
+
+/* AI Agents */
 
 .agent-grid {
   display: grid;
@@ -302,8 +398,15 @@
 .agent-card {
   background: white;
   padding: 25px;
-  border: 1px solid #e9eaf0;
-  border-radius: 13px;
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  transition: 0.25s ease;
+}
+
+.agent-card:hover {
+  border-color: #e6a0ba;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px #e8a1bc20;
 }
 
 .agent-card > span {
@@ -315,8 +418,39 @@
 }
 
 .agent-card small {
-  color: #7865df;
+  color: var(--pink-dark);
+  font-weight: 650;
 }
+
+/* Markdown tables */
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  margin: 15px 0;
+}
+
+.table-container table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 10px;
+}
+
+.table-container th,
+.table-container td {
+  border: 1px solid var(--border);
+  padding: 10px;
+  text-align: left;
+}
+
+.table-container th {
+  background: var(--pink-soft);
+  color: #80556b;
+  font-weight: 700;
+}
+
+/* Responsive layout */
 
 @media (max-width: 650px) {
   .sidebar {
@@ -342,7 +476,7 @@
   }
 
   .content {
-    padding: 40px 15px;
+    padding: 35px 15px;
   }
 
   .suggestions,
@@ -359,3 +493,149 @@
   }
 }
 
+/* AI Agent Prompt Composer */
+
+.agent-workspace {
+  margin-top: 28px;
+  padding: 25px;
+  background: #ffffff;
+  border: 1px solid #f2dce6;
+  border-radius: 18px;
+  box-shadow: 0 6px 24px #d98eab12;
+}
+
+.agent-workspace textarea {
+  display: block;
+  width: 100%;
+  min-height: 150px;
+  padding: 18px;
+  margin: 18px 0 14px;
+  resize: vertical;
+  border: 1px solid #f0d5e1;
+  border-radius: 15px;
+  background: #fffafd;
+  color: #493b47;
+  font-size: 15px;
+  line-height: 1.6;
+  outline: none;
+  transition: 0.2s ease;
+}
+
+.agent-workspace textarea::placeholder {
+  color: #b5a2ae;
+}
+
+.agent-workspace textarea:focus {
+  border-color: #e88eae;
+  box-shadow: 0 0 0 3px #fce8f0;
+  background: #ffffff;
+}
+
+.agent-workspace button {
+  padding: 13px 24px;
+  border: none;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #edabc3, #dc82a5);
+  color: white;
+  font-weight: 650;
+  box-shadow: 0 4px 12px #e8a1bc30;
+}
+
+.agent-workspace button:hover {
+  transform: translateY(-2px);
+}
+
+.agent-workspace button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.agent-composer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.agent-composer-footer span {
+  color: #aa98a4;
+  font-size: 12px;
+}
+
+.agent-composer-footer button {
+  padding: 13px 24px;
+  border-radius: 12px;
+}
+
+.agent-workspace textarea {
+  width: 100%;
+  min-height: 120px;
+  max-height: 180px;
+  padding: 18px;
+  margin: 18px 0 0;
+  resize: none;
+  overflow-y: auto;
+  border: 1px solid #f0d5e1;
+  border-radius: 15px;
+  background: #fffafd;
+  color: #493b47;
+  font-size: 15px;
+  line-height: 1.6;
+  outline: none;
+}
+
+.agent-workspace textarea:focus {
+  border-color: #e88eae;
+  box-shadow: 0 0 0 3px #fce8f0;
+}
+/* Document and Research Report Formatting */
+
+.analysis-result {
+  width: 100%;
+  margin-top: 30px;
+  padding: 28px;
+  background: #fffafd;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  text-align: left;
+}
+
+.analysis-result h3 {
+  text-align: left;
+  color: var(--pink-dark);
+  margin: 24px 0 14px;
+}
+
+.markdown-content {
+  width: 100%;
+  text-align: left;
+  line-height: 1.8;
+  color: var(--text);
+}
+
+.markdown-content h1,
+.markdown-content h2,
+.markdown-content h3,
+.markdown-content p {
+  text-align: left;
+  line-height: 1.7;
+}
+
+.markdown-content ul,
+.markdown-content ol {
+  text-align: left;
+  padding-left: 28px;
+  margin: 12px 0 20px;
+}
+
+.markdown-content li {
+  padding-left: 5px;
+  margin-bottom: 9px;
+  line-height: 1.7;
+}
+
+.markdown-content strong {
+  color: #80556b;
+}

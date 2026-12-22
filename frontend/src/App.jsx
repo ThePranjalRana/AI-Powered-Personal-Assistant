@@ -1,6 +1,7 @@
 import { useState } from "react";
 import ReactMarkdown from "react-markdown";
 import "./App.css";
+import remarkGfm from "remark-gfm";
 
 function App() {
   const [activeTab, setActiveTab] = useState("Chat");
@@ -252,13 +253,22 @@ const runAgent = async () => {
           {activeTab === "Chat" && (
             <>
               <div className="welcome">
-                <span className="welcome-icon">✦</span>
-                <h1>Your Personal AI Assistant</h1>
-                <p>
-                  Your intelligent workspace to ask questions,
-                  explore ideas and get things done.
-                </p>
-              </div>
+  <span className="welcome-icon">✦</span>
+
+  <h1>
+    Think Bigger. Discover More. Do More.
+  </h1>
+
+  <p>
+    Your ideas have potential. Let AI help you turn
+    questions into clarity, information into insights,
+    and possibilities into meaningful progress.
+  </p>
+
+  <small>
+    Your intelligent workspace starts here.
+  </small>
+</div>
 
               <div className="suggestions">
                 <button
@@ -300,7 +310,9 @@ const runAgent = async () => {
                     }
                     key={index}
                   >
-                    <ReactMarkdown>{msg.text}</ReactMarkdown>
+                    <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                      {msg.text}
+                    </ReactMarkdown>
                   </div>
                 ))}
 
@@ -338,7 +350,7 @@ const runAgent = async () => {
           )}
 
           {activeTab === "Documents" && (
-  <div className="section-page">
+            <div className="section-page">
     <h1>Document Analysis</h1>
     <p>
       Upload documents to analyze and understand their content.
@@ -377,7 +389,11 @@ const runAgent = async () => {
       {analysisResult && (
         <div className="analysis-result">
           <h3>Analysis Result</h3>
-          <pre>{analysisResult}</pre>
+          <div className="markdown-content">
+            <ReactMarkdown remarkPlugins={[remarkGfm]}>
+              {analysisResult}
+            </ReactMarkdown>
+          </div>
         </div>
       )}
     </div>
@@ -414,7 +430,10 @@ const runAgent = async () => {
         <div className="analysis-result">
           <h3>Research Report</h3>
           <div className="markdown-content">
-            <ReactMarkdown>{researchResult}</ReactMarkdown></div>
+            <ReactMarkdown remarkPlugins={[remarkGfm]}>
+              {researchResult}
+            </ReactMarkdown>
+          </div>
 
           <h3>Sources</h3>
           {researchSources.map((source, index) => (
@@ -465,36 +484,57 @@ const runAgent = async () => {
       ))}
     </div>
 
-    <div className="agent-workspace">
-      <h2>
-        {agentType.charAt(0).toUpperCase() + agentType.slice(1)} Agent
-      </h2>
 
-      <textarea
-        value={agentMessage}
-        onChange={(e) => setAgentMessage(e.target.value)}
-        placeholder="Enter your instruction here..."
-        rows="4"
-      />
+<div className="agent-workspace">
+  <h2>
+    {agentType.charAt(0).toUpperCase() + agentType.slice(1)} Agent
+  </h2>
 
-      <button onClick={runAgent} disabled={agentLoading}>
-        {agentLoading ? "Processing..." : "Run Agent"}
-      </button>
+  <textarea
+    value={agentMessage}
+    onChange={(e) => {
+      setAgentMessage(e.target.value);
+      e.target.style.height = "120px";
+      e.target.style.height =
+        `${Math.min(e.target.scrollHeight, 180)}px`;
+    }}
+    placeholder="Message your agent... What would you like it to do?"
+    rows={5}
+  />
 
-      {agentError && (
-        <p className="error-message">{agentError}</p>
-      )}
+  <div className="agent-composer-footer">
+    <span>{agentMessage.length} characters</span>
 
-      {agentResult && (
-        <div className="agent-result">
-          <h3>Agent Response</h3>
-          <ReactMarkdown>{agentResult}</ReactMarkdown>
-        </div>
-      )}
+    <button onClick={runAgent} disabled={agentLoading || !agentMessage.trim()}>
+      {agentLoading ? "Processing..." : "Run Agent →"}
+    </button>
+  </div>
+
+  {agentError && (
+    <p className="error-message">{agentError}</p>
+  )}
+
+  {agentResult && (
+    <div className="agent-result">
+      <h3>Agent Response</h3>
+
+      <ReactMarkdown
+        remarkPlugins={[remarkGfm]}
+        components={{
+          table: ({ children }) => (
+            <div className="table-container">
+              <table>{children}</table>
+            </div>
+          ),
+        }}
+      >
+        {agentResult}
+      </ReactMarkdown>
     </div>
+  )}
+</div>
   </div>
 )}
-
         </section>
       </main>
     </div>
